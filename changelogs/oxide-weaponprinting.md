@@ -1,5 +1,27 @@
 # Changelog
 
+## [2.0.1] - 2026-12-02
+
+### Added
+- French translation (`locales/fr.json`). To use it, add `setr ox:locale "fr"` to your `server.cfg`. In the admin settings menu, the section and setting names, choices and help text stay in English.
+
+### Fixed
+- A bench no longer stays locked to a player who disconnects while using it. Before, it answered "Bench is in use" until the resource restarted.
+- A tint finish is now saved in the inventory's own weapon data whenever ox_inventory or qb-inventory runs: QBCore with qb-inventory, and Qbox or ESX with ox_inventory. In 2.0.0 it never was, although the docs said so. Players still saw the tint, because the resource puts it on whenever a printed weapon is drawn.
+- A Mk II livery applied over a tint finish clears that saved tint, so the old tint no longer shows under the camo. A tint set some other way is left alone.
+- The missing-model warning, both the admin notification and the F8 console line, names the page to fix it: `/weaponprinting settings > Compatibility > Model replacements`.
+- A row under **Model replacements** also matches a model written as its hash, signed or unsigned.
+
+### Documentation
+- Corrected the 2.0.0 note on quality. The 2.0.0 release notes said quality is not rolled. It is: a build rolls a base quality inside the band for how far your level is above the recipe's, and the bench shows the lowest and highest result before you start. The 2.0.0 entry below now says so.
+- ox_inventory is listed for Qbox and ESX only. QBCore uses qb-inventory.
+- The guides were checked against the code and corrected in FEATURES, CONFIGURATION, EXPORTS, INSTALLATION, TROUBLESHOOTING, ADMIN and PRODUCT.
+
+### Migration Guide
+- Replace the resource folder. There are no database, config or item changes, and no newer o-link is needed (works with o-link 1.14.0).
+- Weapons finished under 2.0.0 keep showing their tint. The inventory's own copy is written the next time the weapon is changed at a bench.
+- Coming from 1.x: follow the 2.0.0 Migration Guide, and copy the whole `itemimages/` folder. Besides the 13 new icons, `3d_printer.png`, `weaponbench.png` and `printer_filament.png` changed in 2.0.0.
+
 ## [2.0.0] - 2026-11-02
 
 ### Added

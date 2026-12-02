@@ -2,6 +2,24 @@
 
 All notable changes to oxide-blackmarket will be documented in this file.
 
+## [1.10.0] - 2026-12-02
+
+### Added
+- **Tier-gated dealer loot** (`Config.LootRespectTiers`, off by default; `/blackmarket settings` > Loot & Death). When on, the stock in a killed dealer's loot bag only comes from tiers the killer could buy from. When no killer is found it comes from the lowest tier, or none if that tier is reserved for a job or gang. Cash is unchanged.
+- **Loot-only items** (`Config.LootOnlyItems`, empty by default; item picker in `/blackmarket settings` > Loot & Death). Each item has its own drop chance and amount, is added on top of the stock, and is never sold in the shop or stocked by dealers. An entry with an unknown item or invalid numbers is skipped and named in the server console.
+- `RegisterSellableItems` and `UnregisterSellableItems` exports: another resource can make its own items sellable to dealers without changing your `SellableItems` list. Your list wins when both name the same item. A resource's items are dropped when it stops or when oxide-blackmarket restarts. See `docs/EXPORTS.md`.
+- French translation (`locales/fr.json`). To use it, add `setr ox:locale "fr"` to your `server.cfg`. Setting names in `/blackmarket settings` stay in English.
+
+### Fixed
+- **Killing a dealer now costs the killer reputation and sends the hit squad after them.** Before, the server often couldn't tell who killed a dealer: a player shooting from close up, a melee kill or a run-over went uncredited, nobody lost reputation, and the hit squad went after whoever reported the death. The server now reads the killer from the game (the attacker, or the driver of the car), and otherwise uses the last player who hit the dealer with a weapon. Either one counts only while online and within 150 m of the body.
+
+### Documentation
+- `docs/CONFIGURATION.md`, `docs/FEATURES.md`, `docs/ADMIN.md` and `docs/TROUBLESHOOTING.md` cover the two loot settings and how the killer is found; `docs/EXPORTS.md` covers the sellable-item exports.
+
+### When you update
+- No SQL. The two new settings are added to your database with their defaults on the next start, and your saved settings are kept.
+- Kill credit needs FXServer artifacts recent enough for the game build your server enforces. On game build 3751, 25770 works and 17000 doesn't. See `docs/TROUBLESHOOTING.md`.
+
 ## [1.9.4] - 2026-10-26
 
 ### Changed

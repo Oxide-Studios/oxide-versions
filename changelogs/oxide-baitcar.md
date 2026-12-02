@@ -1,5 +1,28 @@
 # Changelog
 
+## [1.2.0] - 2026-12-02
+
+### Added
+- **Lure switch.** Officers can switch a deployed bait car to a lure from the remote's **LURE** tile or the dashboard's **Lure** button. A resource that offers cars to thieves can then offer it through `GetLures`. Everything a bait car does still runs when a thief takes one: the alert, the remote and the dashcam. A lure is off when the chip goes in and ends with the deployment. When a thief sets the car off, the lure switches itself off, and the switch goes dark on every officer's remote and dashboard. The lure is never written to the car's statebag, so civilians can't tell a lure apart.
+- **Re-arm after a trigger.** Switching the lure on for a car a thief has set off re-arms it. The car is back in `GetLures`, and the next thief, or the same one, can set it off again. A thief who gets back into a re-armed car sends officers one new entry alert.
+- **`GetLures` server export:** the lures no thief has set off yet, as `{ plate, model, netId }`, with nothing about the officer. See `docs/EXPORTS.md`.
+- The audit log records lure switches as `lure_on` and `lure_off`. A lure a thief set off writes `lure_off` with the reason `triggered`.
+- French translation (`locales/fr.json`). To use it, add `setr ox:locale "fr"` to your `server.cfg`.
+
+### Fixed
+- The dashboard's event feed showed steering, speed limiter, strobe, alarm and horn events under their raw names. Every event type now has a label and an icon.
+- Steering notifications name the mode (lock, left, right) in your server's language instead of always in English.
+- The `/baitcardashcamtune` refusal is translated, and the hint for a missing removal tool shows the item's name instead of its id.
+
+### Documentation
+- `README.md`, `PRODUCT.md` and the guides in `docs/` cover the lure, `GetLures` and the re-arm.
+- The framework list is QBCore, Qbox and ESX. The dispatch sentences describe oxide-dispatch and o-link's own alerts. The FiveManage key is needed only with `Config.Recording.provider = 'fivemanage'`.
+
+### When you update
+- Nothing to run by hand: on its first start the resource adds `lure_on` and `lure_off` to your `baitcar_events` table. If your database user can't change tables, run `sql/migrate_lure_events.sql` once.
+- If you keep your own `locales/en.json`, add the new keys: `notify.lure_on`, `notify.lure_off`, `notify.steering_mode_lock`, `notify.steering_mode_left`, `notify.steering_mode_right`, `ui.deployment.badge_lure`, `ui.deployment.btn_lure`, `ui.remote.title_lure`, `ui.remote.tile_lure`, `ui.remote.toast_lure_on`, `ui.remote.toast_lure_off`, and the `ui.events.type_*` labels.
+- Restart the whole server; new files are added.
+
 ## [1.1.0] - 2026-11-14
 
 ### Fixed

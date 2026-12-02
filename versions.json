@@ -1,9 +1,9 @@
 {
-  "generated": "2026-12-02T16:55:31.745Z",
+  "generated": "2026-12-02T16:58:14.241Z",
   "resources": {
     "oxide-animalcontroljob": "1.7.3",
     "oxide-baitcar": "1.1.0",
-    "oxide-banking": "2.3.0",
+    "oxide-banking": "2.4.0",
     "oxide-blackmarket": "1.10.0",
     "oxide-carplayer": "2.0.0",
     "oxide-chat": "2.1.0",

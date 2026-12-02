@@ -2,6 +2,23 @@
 
 All notable changes to Oxide Banking will be documented in this file.
 
+## [2.4.0] - 2026-12-02
+
+### Added
+- **ATM deposits** - Server owners can let ATMs take cash deposits (`Config.ATM.AllowDeposits`, off by default), with an optional cap per deposit (`Config.ATM.MaxDepositAmount`) and an optional fee (`Config.Fees.transactions.atm.deposit`). See "ATM deposits" in `docs/CONFIGURATION.md`.
+- French translation (`locales/fr.json`). To use it, add `setr ox:locale "fr"` to your `server.cfg`.
+
+### Changed
+- Cash deposits and withdrawals are taken only at a bank (within 10 m of a `Config.BankLocations` entry), at an ATM after the card's PIN is entered there, or in the tablet app while `Config.Tablet.AllowCashActions` is on. These checks need OneSync. If another script opens the bank window with the `OpenBank` export somewhere else, add that spot to `Config.BankLocations`.
+- Withdrawals not made at an ATM show as "Branch Withdrawal" on statements.
+
+### Fixed
+- Reliability fixes for deposits, withdrawals, transfers and fees.
+
+### Migration Guide
+- No SQL to run. Existing `config/config.lua` and `config/fees.lua` keep working: without the new `Config.ATM` block ATM deposits stay off, and without `atm.deposit` the ATM deposit fee is 0.
+- OneSync is now required. Turn it on before you update.
+
 ## [2.3.0] - 2026-11-05
 
 ### Added

@@ -1,5 +1,23 @@
 # Changelog
 
+## [2.1.1] - 2026-12-02
+
+### Fixed
+- Placing equipment shows the "Place Equipment" header and its keys again: E to place, SCROLL to rotate, BACKSPACE to cancel.
+- Only one placement runs at a time, and restarting oxide-meth removes a placement preview that is on screen instead of crashing the game.
+- On a Meth Table, Lab Bench or Cook Rig, the walk-up options (Cook Meth, Break Meth, Bag Meth, Connect Propane and the rest) now sit on the stove, where you work, instead of at the bottom of the table. They stay there while breaking or bagging hides the stove.
+- Aiming at the sky or out of reach leaves the preview where it was, and E says why: "Aim at the ground" or "That spot is too far away".
+- Getting in a vehicle, going down, dying or logging out ends a placement with nothing placed and the item kept. Downed or dead players can't start one.
+- The French translation (`locales/fr.json`) is corrected: accents are restored, the cooking manual addresses players as "vous" like the rest of the text, key names such as ENTER and LMB show as on the keyboard, and each English term has one French term throughout. To use it, add `setr ox:locale "fr"` to your `server.cfg`.
+
+### Documentation
+- README and installation guide: what ox_lib is used for, that Oxide Cocaine also ships the `baggy` image, who smells an unfiltered cook, and that police seize crystallizers too.
+- Equipment placement keys and reach, and no placing while downed or dead.
+- Installation, features and troubleshooting guides: look at the stove for a lab's options.
+
+### Migration Guide
+- No SQL to run and no config to change.
+
 ## [2.1.0] - 2026-11-18
 
 ### Added

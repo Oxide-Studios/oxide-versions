@@ -1,5 +1,38 @@
 # Changelog
 
+## [1.17.0] - 2026-12-02
+
+### Added
+- **Subdivisions.** A department can have optional units such as Traffic, K9, SWAT or Air Support, each with a tag and its own rank list, and an officer can be in several. Set them up in `/police admin` → Department → **Subdivisions**. Bosses add, re-rank and remove officers ranked below them from the boss menu's **Roster**; admins can also use `/police subdivision <list|add|remove|setrank> <serverID> [subdivision] [rank]`.
+- **Subdivision access.** Garages, fleet vehicles, loadouts and uniforms get a **Subdivision Access** setting: **Department rank only** (as before), **Subdivision only** or **Both**. Clock-in, armory and personal locker points can be kept for members of chosen subdivisions with the shield button on the point. Officers see only what they can use.
+- Subdivision tags show in the MDT header, the MDT dashboard's on-duty list and the boss roster.
+- **Vehicle reports in the MDT vehicle search.** Results and the vehicle page list what other resources report on a plate, such as a plate reported stolen or a scratched VIN.
+- **Plate and VIN checks at the car.** The vehicle actions gain **Check the plate** and **Inspect the VIN**. Both show the registration on file, an active BOLO and any reports. Change or switch them off in `/police settings` → Field Tools → **Plate and VIN checks**.
+- Exports `GetPlayerSubdivisions` and `IsPlayerInSubdivision` (see `docs/EXPORTS.md`).
+- French translation (`locales/fr.json`). To use it, add `setr ox:locale "fr"` to your `server.cfg`.
+
+### Changed
+- A plate search that matches no registration shows a **No registration** row, with any BOLO and reports, instead of an empty list.
+
+### Fixed
+- **Body cam visibility set to the officer's own department now works on QBCore, Qbox and ESX.** Officers see only their own department's body cams, and the server refuses a watch of another department's. Before, the setting had no effect on these frameworks. Turning the setting on does not close feeds that are already open.
+- On ESX, the MDT vehicle page and the plate and VIN checks show the car's name instead of a model number. A car the game has no name for, such as some addon cars, shows as stored.
+- The armory's **No loadouts available** message and the commissary's **Only inmates can use the commissary** message show their text. Before, they appeared blank.
+- A new search in the MDT vehicle search closes the vehicle page that was open. Before, the page stayed on screen and hid the new results.
+
+### Documentation
+- `docs/BUILDING-A-DEPARTMENT.md`, `docs/ADMIN.md`, `docs/FEATURES.md` and `docs/EXPORTS.md` cover subdivisions. `docs/CONFIGURATION.md` lists the plate and VIN check settings.
+- **Allow boss setup**, **Require station clock-in** and **Debug logging** are described as `/police settings` toggles. `docs/TROUBLESHOOTING.md` says Debug draws the jail and commissary zones and adds no console output.
+- `/police cameras` is described as it works: on-duty officers, their own department's cameras only. `docs/FEATURES.md` says **Bodycam Visibility** covers saved clips, not the live roster.
+- `docs/ESX_INSTALL.md`, `docs/TROUBLESHOOTING.md` and `docs/CONFIGURATION.md` say ESX job sync is turned on in `/police settings` after the first start. `docs/INSTALLATION.md` no longer says ox_inventory runs on QBCore.
+
+### When you update
+- Nothing to import. The subdivision tables are created when `oxide-police` starts, and no existing table changes. A department without subdivisions works exactly as before.
+- The plate and VIN check settings are added to `/police settings` on start; your other settings are kept.
+- Vehicle reports need o-link 1.15.0 or newer and a resource that reports on plates. With an older o-link, the search and the checks still show registrations and BOLOs.
+- If you keep your own `locales/en.json`, add the new keys from the shipped file.
+- Restart the whole server after updating; new files are added.
+
 ## [1.16.1] - 2026-11-14
 
 ### Fixed

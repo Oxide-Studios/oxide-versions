@@ -1,5 +1,16 @@
 # Changelog
 
+## [1.1.0] - 2026-12-03
+
+### Added
+- French translation (`locales/fr.json`). To use it, add `setr ox:locale "fr"` to your `server.cfg`.
+
+### Changed
+- Channel pictures and banners kept on the phone's Discord storage keep showing after Discord's links expire (needs Oxide Phone 1.2.0).
+
+### Fixed
+- Avatars no longer fall back to initials, and Browse banners to the channel's face, when a stored Discord link has expired.
+
 ## [1.0.1] - 2026-10-18
 
 ### Fixed

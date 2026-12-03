@@ -1,5 +1,32 @@
 # Changelog
 
+## [1.2.0] - 2026-12-03
+
+### Added
+- **Garage app.** Lists the character's vehicles under **In garage**, **Out** and **Impounded**, with search and a page for each vehicle. It shows while o-link can read your framework's vehicles; turn it off with `Config.Apps.garage.enabled`.
+- **Vehicle delivery.** For a fee ($500 from the bank by default) a valet drives a garaged vehicle to the player from a road about 250 m away and hands over the keys. If the valet can't get there, the vehicle is parked on a road near the player. A cancelled or failed delivery, or the player leaving, puts the vehicle back in its garage and refunds the fee. Works with `qbx_garages`, `qb-garages` and `esx_garage` and needs `o-link` 1.15.0 or newer; otherwise the app only lists vehicles.
+- Delivery settings in `/phone settings` > Apps > Garage > Delivery: fee and account, extra wait, valet start distance, stuck timeout, maximum drive time, valet model, cooldown, on foot only, no-delivery areas drawn in the world, and refusing characters with an active warrant (needs `oxide-police`).
+- **Discord storage.** Photos, videos and voice clips can be kept in a Discord channel: put `set oxide_phone_discord_webhook "..."` in `server.cfg` and choose **Discord webhook** in `/phone settings` > Media > Photo storage. Uploads go through your game server. See `docs/INSTALLATION.md`.
+- **Media > Discord > Largest file** (`Config.Media.discord.maxBytes`): 20 MiB by default, up to 50 MiB for boosted Discord servers.
+- Discord's links expire after about a day; the phone renews them wherever it shows media, Forensics on the tablet included. Update Hookr, Leakd and Glitch as well so their pictures keep showing.
+- French translation (`locales/fr.json`). To use it, add `setr ox:locale "fr"` to your `server.cfg`.
+- For app developers: `sdk/host.js` renews expiring media links by itself and adds `freshMedia()`, `freshMediaUrl()`, `onFreshMedia()` and `renewMedia()`. Copy it into your app again and rebuild.
+
+### Fixed
+- The missing-model warning, both the admin notification and the F8 console line, names the page to fix it: `/phone settings > Compatibility > Model replacements`.
+- Long labels in Settings, and in rows of choices such as text size, wrap onto two lines instead of being cut off on smaller screens such as 1280x720.
+
+### Documentation
+- Garage in `docs/FEATURES.md`, `docs/INTEGRATIONS.md`, `docs/CONFIGURATION.md` and `docs/TROUBLESHOOTING.md`; Discord storage in `docs/INSTALLATION.md`, `docs/CONFIGURATION.md` and `docs/TROUBLESHOOTING.md`; expiring links in `docs/BUILDING-APPS.md`.
+- `docs/INSTALLATION.md` no longer offers ox_inventory on QBCore, and says the database user needs permission to create and alter tables; importing `sql/install.sql` doesn't get around that.
+- `docs/TROUBLESHOOTING.md`: what to do when the camera shows a black or frozen picture.
+
+### Migration Guide
+- Update `o-link` to 1.15.0 first. With an older one, Garage lists vehicles but can't deliver them, and on ESX it can't name them.
+- This version adds new script files: restart the whole server, or run `refresh` and then `restart oxide-phone`.
+- The phone creates the new table `oxide_phone_discord_files` itself at start. `sql/migrations/0017_discord_files.sql` is a reference copy.
+- Garage and delivery are on after the update, at $500 a delivery. Change or turn them off in `/phone settings` > Apps > Garage.
+
 ## [1.1.1] - 2026-10-26
 
 ### Fixed

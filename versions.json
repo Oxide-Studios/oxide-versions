@@ -1,5 +1,5 @@
 {
-  "generated": "2026-12-03T06:13:56.214Z",
+  "generated": "2026-12-03T06:14:41.007Z",
   "resources": {
     "oxide-animalcontroljob": "1.7.3",
     "oxide-baitcar": "1.2.0",
@@ -16,7 +16,7 @@
     "oxide-fire": "1.0.2",
     "oxide-gangs": "1.1.0",
     "oxide-glitch": "1.0.1",
-    "oxide-hookr": "1.0.0",
+    "oxide-hookr": "1.1.0",
     "oxide-hud": "1.0.0",
     "oxide-landscapingjob": "1.8.0",
     "oxide-leakd": "1.0.1",

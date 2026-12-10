@@ -1,5 +1,18 @@
 # Changelog
 
+## [1.2.1] - 2026-12-10
+
+### Fixed
+- Players are no longer disconnected with `latent event packet overflow.` when uploading recorded videos to Discord storage or live streaming at high bitrates on current FiveM server builds (April 2026 and newer). Discord media uploads now pace below FiveM's latent event limit (about 100–180 KB/s, so a 12 MB video takes about 1.5–3 minutes), and upload tokens, poster tokens, held recordings, and client save waits stay alive across long relays up to 50 MiB.
+
+### Changed
+- Live stream **Bitrate** (`Config.Streams.kbps`) now caps at `1000` kbps (default `500` kbps unchanged), with each stream chunk paced below FiveM's latent event limit. If a server already has a higher bitrate saved in `/phone settings`, the phone uses `1000` kbps and logs a one-time notice (alongside the settings schema warning until you lower and save the setting).
+
+### Documentation
+- `docs/INSTALLATION.md`: notes Discord upload speed and expected upload time for larger videos.
+- `docs/CONFIGURATION.md`: updates `Config.Streams.kbps` range to `150 to 1000` and explains the cap.
+- `docs/TROUBLESHOOTING.md`: adds an entry for `latent event packet overflow.` disconnects during Discord uploads or live streams.
+
 ## [1.2.0] - 2026-12-03
 
 ### Added

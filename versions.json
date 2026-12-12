@@ -1,10 +1,11 @@
 {
-  "generated": "2026-12-10T23:38:34.435Z",
+  "generated": "2026-12-12T19:00:25.719Z",
   "resources": {
     "oxide-animalcontroljob": "1.7.3",
     "oxide-baitcar": "1.2.0",
     "oxide-banking": "2.4.0",
     "oxide-blackmarket": "1.10.0",
+    "oxide-boosting": "1.0.0",
     "oxide-carplayer": "2.0.0",
     "oxide-chat": "2.1.0",
     "oxide-cocaine": "1.4.0",

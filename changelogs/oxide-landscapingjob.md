@@ -2,6 +2,30 @@
 
 All notable changes to oxide-landscapingjob will be documented in this file.
 
+## [1.9.0] - 2026-12-15
+
+### Added
+- French translation (`locales/fr.json`). To use it, add `setr ox:locale "fr"` to your `server.cfg`.
+
+### Changed
+- Every work van now gets its own number plate so vans no longer share trunks or gloveboxes. The **Plate** setting under **Work van** in `/landscaping settings` (`Config.Rumpo.plate`, default `LAWN`) is now read as a prefix (first 4 characters, upper case, `LAWN` if blank) with random digits added to make 8 characters; saved settings keep working.
+
+### Fixed
+- Loading the mower in a crew no longer leaves a duplicate mower behind or spawns extra roof mowers, including on servers with `sv_filterRequestControl` enabled.
+- Unloading the mower as a crew partner no longer deletes the shared mower or triggers a false breakdown complaint and fine.
+- Work vans and mowers are now cleaned up reliably when a shift ends, a solo worker drops or goes down, a van is wrecked, or the resource stops, instead of being left behind when another player owns the vehicle.
+- On a translated server, the sender name on shift messages is translated instead of showing in English.
+- The missing-model warning, both the admin notification and the F8 console line, names the page to fix it: `/landscaping settings > Compatibility > Model replacements`.
+- Model replacement rows in `Config.ModelSwaps` now match models saved as a numeric hash.
+
+### Documentation
+- `docs/CONFIGURATION.md` describes `Config.Rumpo.plate` as a prefix and updates the roof-mounted mower wording.
+- `docs/INSTALLATION.md` and `docs/TROUBLESHOOTING.md` note that the database user needs permission to create tables and that `sql/install.sql` is a reference copy.
+
+### Migration Guide
+- No SQL to run, and saved settings keep working (any existing **Plate** value is used as the 4-character prefix). Restart the server after updating so the new French locale file is picked up.
+- If you maintain a custom locale file, copy `notify.server_mower_load_failed` and `notify.server_mower_unload_failed` from `locales/en.json`.
+
 ## [1.8.0] - 2026-10-26
 
 ### Added

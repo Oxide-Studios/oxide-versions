@@ -1,5 +1,22 @@
 # Changelog
 
+## [1.4.1] - 2026-12-20
+
+### Changed
+- The jerry can at the extractor drum's kerosene step and at the pool stomp pour is now the base-game `prop_jerrycan_01a`. Change it under **Production → Extraction → Extractor drum** and **Production → Stomping → Pool stomp** in `/cocaine settings`.
+
+### Fixed
+- Loading kerosene into a drum no longer cancels when the can model can't load. The base-game can takes its place, and one warning names the missing model and the setting that holds it.
+- The pool stomp pour no longer waits 10 seconds to start when its can model is missing, and shows the base-game can instead.
+
+### Documentation
+- `docs/TROUBLESHOOTING.md`: what to do when a jerry can is missing or a warning names a can model.
+- `docs/CONFIGURATION.md` and `docs/INSTALLATION.md`: what updating to 1.4.1 changes, plus corrected descriptions for the menu's Basic and Advanced tabs, the stamina setting's unit, and the two cut settings that have no effect.
+
+### Migration Guide
+- Replace the folder, then restart the whole server. There is no SQL to run, no item to add and no config to change.
+- On that start, each saved jerry can still set to the Benny's can `lr_smodd_cs_jerrycan01_001` moves to `prop_jerrycan_01a` once, with its position in the hand and over the drum. A can you picked yourself is kept.
+
 ## [1.4.0] - 2026-11-24
 
 ### Added

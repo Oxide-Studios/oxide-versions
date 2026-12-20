@@ -1,5 +1,5 @@
 {
-  "generated": "2026-12-15T18:36:24.107Z",
+  "generated": "2026-12-20T15:03:06.309Z",
   "resources": {
     "oxide-animalcontroljob": "1.7.3",
     "oxide-baitcar": "1.2.0",
@@ -8,7 +8,7 @@
     "oxide-boosting": "1.0.0",
     "oxide-carplayer": "2.0.0",
     "oxide-chat": "2.1.0",
-    "oxide-cocaine": "1.4.0",
+    "oxide-cocaine": "1.4.1",
     "oxide-dealerships": "1.1.0",
     "oxide-dice": "1.0.0",
     "oxide-dispatch": "1.7.0",

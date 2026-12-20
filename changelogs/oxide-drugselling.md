@@ -1,5 +1,21 @@
 # Changelog
 
+## [2.3.1] - 2026-12-20
+
+### Fixed
+- Trap phone orders save on servers where the console showed the oxmysql error `Bind parameters must not contain undefined`. Replies, bookings and timeouts are saved, so orders and booked meets pick up where they left off after a restart.
+- A client no longer sends their "here" or "where are u" text a second time when a booked meet carries on after a restart.
+
+### Changed
+- When the server starts, an order whose reply time ran out while it was off, or a booked meet past its no-show time, closes as expired with no text to the client and no trust lost.
+- `oxide-drugselling:orderClosed` doesn't fire for orders closed that way at start (`docs/EXPORTS.md`).
+
+### Documentation
+- Features says what a restart does to orders and booked meets, and Exports says when `oxide-drugselling:orderClosed` fires.
+
+### Migration Guide
+- No SQL, new items or locale keys. Restart oxide-drugselling. On the first start, orders whose time already ran out close as expired, and the console shows one `orders whose time ran out while the server was off closed` line with the count.
+
 ## [2.3.0] - 2026-11-24
 
 ### Added

@@ -1,5 +1,16 @@
 # Changelog
 
+## [1.7.1] - 2026-12-29
+
+### Fixed
+- Storm and disaster alerts from `oxide-weather` arrive as soon as the event is announced and close promptly when it ends.
+- Closing or letting a storm alert expire no longer stops alerts for later storms of the same type in that region.
+
+### Documentation
+- `docs/AI_DISPATCH.md`: the privacy notice and player text note that 911 and 311 call details can be sent to the AI provider.
+- `docs/TROUBLESHOOTING.md`: when using `oxide-police`, keep each department's job name in `shared/config/jobs.lua` as well as in the admin panel.
+- `docs/FEATURES.md`: clarified when storm and disaster alerts open, update and close.
+
 ## [1.7.0] - 2026-11-23
 
 ### Added

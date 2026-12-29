@@ -1,5 +1,22 @@
 # Changelog
 
+## [1.1.0] - 2026-12-29
+
+### Added
+- Wildfire disasters from `oxide-weather` can start brush fire calls, in a wildfire zone or anywhere else. By default they need 2 firefighters on duty and stop at 2 calls burning at once. Change this or turn it off with **Wildfire disaster fires** in `/fire settings` → **Station Life**. Needs `oxide-weather` 1.2.0 or newer.
+- French translation (`locales/fr.json`). To use it, add `setr ox:locale "fr"` to your `server.cfg`. Setting names in `/fire settings` stay in English.
+
+### Fixed
+- Brush fires started outside a wildfire zone stay on the ground as they spread over hills, and wildfire calls on steep slopes land on the ground cleanly.
+
+### Documentation
+- The QBCore guide and `docs/INSTALLATION.md` now list `qb-inventory` as the inventory for QBCore. `ox_inventory` is for QBX and ESX.
+- Updated Features, Admin, Configuration, Troubleshooting, README and PRODUCT guides for wildfire disaster brush fires and French support.
+
+### When you update
+- There's no database migration in this version. Your saved settings are kept and the new setting is added for you.
+- A new language file is added, so restart the whole server, or run `refresh` and then `restart oxide-fire`.
+
 ## [1.0.2] - 2026-10-26
 
 ### Fixed

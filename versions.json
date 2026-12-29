@@ -1,5 +1,5 @@
 {
-  "generated": "2026-12-29T16:53:03.714Z",
+  "generated": "2026-12-29T16:53:57.213Z",
   "resources": {
     "oxide-animalcontroljob": "1.7.3",
     "oxide-baitcar": "1.2.0",
@@ -38,7 +38,7 @@
     "oxide-tablet": "1.2.0",
     "oxide-vending": "1.7.1",
     "oxide-weaponprinting": "2.0.1",
-    "oxide-weather": "1.1.2",
+    "oxide-weather": "1.2.0",
     "oxide-weed": "1.7.2"
   }
 }

@@ -1,5 +1,34 @@
 # Changelog
 
+## [1.2.0] - 2026-12-29
+
+### Added
+- Natural disasters: earthquakes, blizzards, hurricanes, wildfires and tornadoes. Start one with `/weather disaster` or the new **Disasters** tab of the admin panel, where you stand or at a point you pick in the world.
+- Disasters give a warning first and send severe weather alerts to the tablet, the phone and `oxide-dispatch`.
+- Earthquakes shake the camera, rock cars, set off car alarms, make buildings creak, can knock people over and can cut the power. Smaller aftershocks can follow.
+- Blizzards bring a whiteout, falling snow and strong wind in any season. Snow still only settles where it is cold enough.
+- Hurricanes bring a dark sky, wind that pushes people and cars, rough sea, close lightning and power cuts.
+- Wildfires spread downwind with tall smoke, flames and an orange haze. With `oxide-fire` 1.1.0 or newer they can become brush fire calls.
+- Tornadoes show a funnel you can see from kilometres away. It pulls in, lifts and throws people and cars along its path.
+- **Physical effects on players**, on by default: one switch for every push, fall and throw, and for whether wildfire flames burn.
+- Random disasters, off by default.
+- A **Disasters** page in `/weather settings` for length, size, strength and each effect. Defaults are in `shared/disasters_config.lua`.
+- French translation (`locales/fr.json`). To use it, add `setr ox:locale "fr"` to your `server.cfg`.
+
+### Fixed
+- Scripts that check whether a player is under cover now get an answer for players above 60 FPS.
+
+### Documentation
+- Disasters are covered in the Features, Configuration, Admin, Exports and Troubleshooting guides.
+- The installation guide explains how to update from 1.1.2, and that the database user needs permission to create tables.
+
+### Migration Guide
+1. Restart the whole server, not only `oxide-weather`. This version adds a file that players download.
+2. No database changes. Your saved settings stay, and the **Disasters** settings are added on the first start.
+3. Scripts that listen for disasters through `o-link` need `o-link` 1.15.0 or newer. Nothing else needs a newer `o-link`.
+4. Update `oxide-dispatch` to 1.7.1 or newer to get dispatch calls for storms and disasters.
+5. If you translated `locales/en.json`, copy the new lines into your translation.
+
 ## [1.1.2] - 2026-10-26
 
 ### Fixed

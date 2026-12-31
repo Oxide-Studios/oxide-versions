@@ -1,5 +1,5 @@
 {
-  "generated": "2026-12-29T16:54:26.425Z",
+  "generated": "2026-12-31T00:44:35.697Z",
   "resources": {
     "oxide-animalcontroljob": "1.7.3",
     "oxide-baitcar": "1.2.0",
@@ -30,7 +30,7 @@
     "oxide-phone": "1.2.1",
     "oxide-pills": "1.2.0",
     "oxide-pizzajob": "1.7.0",
-    "oxide-police": "1.17.0",
+    "oxide-police": "1.18.0",
     "oxide-postaljob": "1.6.2",
     "oxide-radio": "1.2.0",
     "oxide-roadsideassistancejob": "1.8.0",

@@ -1,5 +1,26 @@
 # Changelog
 
+## [1.18.0] - 2026-12-30
+
+### Added
+- **Uniforms for men or women only.** Each uniform has a **Who can wear it** setting: **Everyone**, **Male only** or **Female only**. Set it in `/police admin` → **Uniforms** or the boss menu's **Uniforms** screen. The personal locker lists only the uniforms that fit the officer's character.
+- **Capture current outfit** changes nothing and says so when the uniform is for the other gender.
+- **Currency symbol.** `/police settings` → **General** has **Currency symbol** and **Symbol after the amount**, for example `£750` or `750 kr`. They apply to the MDT, boss menu, admin panel, booking screen, prison and armory shops, notifications and emails. Amounts are not converted.
+
+### Fixed
+- Pressing X to cancel an oxide-progressbar or ox_lib progress bar no longer puts your hands up.
+- With illenium-appearance or fivem-appearance, the locker no longer puts the women's outfit on a male officer.
+- The fine on a speed camera in `/police admin` shows one currency symbol instead of two.
+
+### Documentation
+- `docs/BUILDING-A-DEPARTMENT.md`, `docs/FEATURES.md` and `PRODUCT.md` cover who can wear a uniform and the currency symbol setting. `docs/CONFIGURATION.md` covers the currency settings and says hands up is ignored while a progress bar runs.
+
+### When you update
+- Nothing to import. Uniforms you already have stay on **Everyone** and work as before.
+- The currency settings are added to `/police settings` on start, set to `$`; your other settings are kept.
+- If you keep your own `locales/en.json` or `locales/fr.json`, add the new keys and also replace the lines that show money with the shipped ones. Old lines show the symbol twice, and the old commissary purchase line (`prisonshop.buy_success`) causes an error.
+- Restart the whole server after updating; a new file is added.
+
 ## [1.17.0] - 2026-12-02
 
 ### Added
